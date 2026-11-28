@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="الثقافة العلمية">
+<title>المحترف في الثقافة العلمية</title>
+<style>
+@font-face{font-family:"AppArabic";src:url(fonts/AppArabic-400.woff) format("woff");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:"AppLatin";src:url(fonts/AppLatin-400.woff) format("woff");font-weight:400;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2027,U+2190-2193,U+2713-2718}
+@font-face{font-family:"AppLatin";src:url(fonts/AppLatin-700.woff) format("woff");font-weight:700;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2027,U+2190-2193,U+2713-2718}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f2f6f4;--card:#fff;--ink:#17252a;--muted:#5b6b70;--main:#0f766e;--main-d:#115e59;--ok:#15803d;--bad:#b91c1c;--line:#dbe5e1}
+body{background:var(--bg);color:var(--ink);font-family:AppLatin,AppArabic,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%;font-size:17px;line-height:1.7;-webkit-tap-highlight-color:transparent}
+#app{max-width:540px;margin:auto;padding:16px 14px calc(24px + env(safe-area-inset-bottom));text-align:center;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.btn{display:block;width:100%;min-height:52px;padding:12px 14px;margin:10px 0;border-radius:14px;background:var(--main);color:#fff;font-weight:700;box-shadow:0 3px 10px #0f2f2a26;transition:transform .1s}
+.btn:not(:disabled):active,.ic:not(:disabled):active,.opt:not(:disabled):active{transform:scale(.97)}
+.btn.alt{background:var(--card);color:var(--main-d);border:1.5px solid var(--line);box-shadow:none}
+.btn.danger{background:var(--bad)}
+.nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.ic{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 16px;border-radius:99px;background:var(--card);color:var(--main-d);border:1.5px solid var(--line);font-size:15px;font-weight:700}
+svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+h1{color:var(--main-d);font-size:25px;line-height:1.5;margin:8px 0}h2{color:var(--main-d);font-size:19px;margin:6px 0}
+.blue{color:var(--main)}.red{color:var(--muted)}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+.opt{display:block;width:100%;min-height:50px;padding:11px 12px;margin:9px 0;border-radius:14px;background:var(--card);border:1.5px solid var(--line);font-weight:500}
+.opt.sel{background:var(--main);border-color:var(--main);color:#fff;font-weight:700}
+.opt.off{opacity:.5}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;font-size:13px;color:var(--muted);line-height:1.4}
+.stats span{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 4px}
+.stats b{display:block;color:var(--ink);font-size:18px}
+.qbox{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--main);border-radius:18px;margin:12px 0;padding:12px 14px 14px;box-shadow:0 4px 16px #0f2f2a14}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:14px}
+.timer{display:inline-flex;align-items:center;gap:6px;background:#e6f3f0;color:var(--main-d);border-radius:99px;padding:3px 14px;font-weight:700;font-size:17px}
+.q{font-size:20px;font-weight:700;line-height:1.9;padding:14px 0}
+.actions{min-height:52px}.actions .btn{margin:0}
+.ans{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:11px 14px;margin:10px 0;border-radius:16px;background:var(--card);border:2px solid var(--line);text-align:start;font-size:18px;font-weight:500}
+.ans:disabled{cursor:default}
+.ans .key{display:flex;align-items:center;justify-content:center;width:36px;height:36px;flex:none;border-radius:50%;background:#e6f3f0;color:var(--main-d);font-weight:700}
+.ans .txt{flex:1;min-width:0}
+.ans.ok{background:#e8f7ed;border-color:var(--ok)}.ans.ok .key{background:var(--ok);color:#fff}
+.ans.bad{background:#fdecec;border-color:var(--bad)}.ans.bad .key{background:var(--bad);color:#fff}
+details{margin:10px 0}summary{list-style:none;background:var(--main-d);color:#fff;padding:13px;border-radius:14px;font-weight:700;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+ul{text-align:start;padding-inline-start:20px}
+#modal{position:fixed;inset:0;background:#0b1f1c99;display:flex;align-items:center;justify-content:center;padding:24px;z-index:9}
+#modal[hidden]{display:none}
+#modal>div{background:#fff;border-radius:20px;padding:20px;max-width:360px;width:100%;text-align:center}
+#modal [hidden]{display:none}
+a{color:var(--main)}
+.q span{display:block}
+.qi{display:block;max-width:100%;height:auto;margin:10px auto 0;border-radius:10px;background:#fff}
+.q .qi{max-height:320px;object-fit:contain}
+.ans .txt .qi{max-height:170px;margin:6px auto 0}
+.imgerr{font-size:13px;color:var(--muted);font-weight:400}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="modal" hidden><div><p id="mtext"></p><div class="row"><button class="btn" id="yes">نعم</button><button class="btn danger" id="no">لا</button></div></div></div>
+<script>
+const IMG={"logo": "assets/thqafa.png", "cover": "assets/thqcover.jpg", "pass": "assets/pass.png", "fail": "assets/fail.png", "passlogo": "assets/passlogo.png", "timeless": "assets/timeless.png"},
+SND={"click": "assets/click.mp3", "pass": "assets/pass.mp3", "fail": "assets/fail.mp3"},
+DATA_URL="thqafa.csv", LIST_URL="images.json", IMGDIR="assets/q/", CACHE_DATA="thqafa12-data";
+const SHOW_LESSON_MODE=true; // false = إخفاء خيار «حسب الدرس» (مخفي في تطبيق الأندرويد الأصلي)
+const FB="https://www.facebook.com/androidexams";
+const UNITS=[
+["الأولى","التقانة الكيميائية",["البوليمرات","الدهانات","المنظفات"]],
+["الثانية","الفيزياء الطبية",["التشخيص بالأشعة والأمواج فوق الصوتية","العلاج الإشعاعي"]],
+["الثالثة","التقانة الحيوية وتطبيقاتها",["التقانة الحيوية","تطبيقات التقانة الحيوية"]],
+["الرابعة","غذاؤنا صحتنا",["العناصر الغذائية","الطاقة والاحتياجات الغذائية اليومية","المضافات الغذائية"]]];
+
+const store={get(k){try{return JSON.parse(localStorage.getItem("thqafa12."+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("thqafa12."+k,JSON.stringify(v));return true}catch(e){return false}}};
+// row: [unit, lesson, correct, question, a, b, c, d, year, qv]
+let DB=[], mute=!!store.get("mute");
+const ICONS={'exit': 'M9 4H5v16h4M15 8l4 4-4 4M19 12H9', 'home': 'M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6', 'speaker': 'M4 9h4l5-4v14l-5-4H4zM17 9a4 4 0 010 6M19.5 6.5a8 8 0 010 11', 'mute': 'M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6', 'about': 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v6M12 7.5v.1', 'facebook': 'M14 21v-8h3l.5-3H14V8c0-1 .5-2 2-2h2V3h-3c-3 0-4 2-4 4v3H8v3h3v8', 'next': 'M15 5l-7 7 7 7', 'prev': 'M9 5l7 7-7 7', 'result': 'M5 21V10M12 21V3M19 21v-7', 'exceed': 'M17 5l-7 7 7 7M10 5l-7 7 7 7', 'review': 'M9 6h11M9 12h11M9 18h11M4 6h.1M4 12h.1M4 18h.1', 'new': 'M12 5v14M5 12h14', 'return': 'M9 5L4 10l5 5M4 10h10a6 6 0 010 12h-2', 'timer': 'M12 6a8 8 0 100 16 8 8 0 000-16zM12 10v4l3 2M9 2h6', 't': 'M5 12l5 5 9-10', 'f': 'M6 6l12 12M18 6L6 18'};
+const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
+const $=s=>document.querySelector(s), app=$("#app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const players={};for(const k in SND)players[k]=new Audio(SND[k]);
+function play(k){if(mute)return;const a=players[k];a.currentTime=0;a.play().catch(()=>{})}
+let ticker=null,reveal=null,exam=null;
+function stop(){clearInterval(ticker);clearTimeout(reveal)}
+function ask(text,onYes,alertOnly){$("#mtext").textContent=text;$("#modal").hidden=false;$("#yes").textContent=alertOnly?"حسناً":"نعم";$("#no").hidden=!!alertOnly;
+ $("#yes").onclick=()=>{$("#modal").hidden=true;onYes&&onYes()};$("#no").onclick=()=>$("#modal").hidden=true}
+const say=t=>ask(t,null,true);
+function icon(img,label,act,extra=""){return `<button class="ic" data-act="${act}" ${extra}>${svg(img)}<span>${label}</span></button>`}
+let acts={};
+function show(html,a){app.innerHTML=html;acts=a||{};window.scrollTo(0,0)}
+app.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b||b.disabled)return;const[name,arg]=b.dataset.act.split(":");acts[name]&&acts[name](arg)});
+const tap=f=>x=>{play("click");f(x)};
+
+function home(){stop();exam=null;
+ show(`<div class="nav">${icon("facebook","صفحتنا","fb")}${icon("about","حول","about")}</div>
+ <h1>المحترف في الثقافة العلمية</h1><h2>توجيهي فلسطين</h2>
+ <div><img src="${IMG.logo}" alt="" style="max-width:62%;vertical-align:middle"> <img src="${IMG.cover}" alt="" style="width:56px;vertical-align:middle"></div>
+ <div class="card">المحترف في الثقافة العلمية هو التطبيق السابع من تطبيقات سلسلة المحترف الالكترونية للصف الثاني عشر – الفرعان الأدبي والشرعي، ويحوي ${DB.length} سؤالاً من نوع الاختيار من متعدد.</div>
+ <button class="btn" data-act="exams">صفحة الاختبارات</button>
+ <button class="btn alt" data-act="update">تحديث البيانات</button>
+ <button class="btn alt" data-act="about">تعليمات التطبيق</button>
+ <button class="btn alt" data-act="install">تثبيت التطبيق على الهاتف</button>
+ <p id="offline" class="blue" style="font-size:13px;margin:8px">${offline}</p>
+ <p class="red"><b>الاصدار: <span class="blue">1.2</span></b></p>`,
+ {install:tap(install),fb:tap(()=>window.open(FB,"_blank","noopener")),about:tap(about),exams:tap(()=>setup()),update:tap(()=>ask("هل تريد تحديث بيانات التطبيق؟",update))})}
+
+// الأعمدة: No;Ch;Lrn;N;T;Q;A;B;C;D;Qv;Yr;Lrn;No  (الفاصل ; أو ,)
+function parseCSV(text){text=text.replace(/^﻿/,"");const head=text.split("\n")[0],sep=head.split(";").length>head.split(",").length?";":",";
+ const rows=[];let r=[],f="",q=false;
+ for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c=='"'){if(text[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+ else if(c=='"'&&!f)q=true;else if(c==sep){r.push(f);f=""}else if(c=="\n"){r.push(f);rows.push(r);r=[];f=""}else if(c!="\r")f+=c}
+ if(f||r.length){r.push(f);rows.push(r)}return rows}
+function toDB(text){return parseCSV(text).slice(1)
+ .filter(r=>r.length>=12&&UNITS[r[1]-1]&&UNITS[r[1]-1][2][r[2]-1]&&r[5].trim()&&/^[1-4]$/.test(r[4].trim()))
+ .map(r=>[+r[1],+r[2],r[4].trim(),r[5],r[6],r[7],r[8],r[9],r[11],r[10].trim()])}
+async function readData(url,options){const res=await fetch(url,options);if(!res.ok)throw new Error(res.status);
+ const copy=res.clone(),rows=toDB(new TextDecoder("utf-8",{fatal:true}).decode(await res.arrayBuffer()));
+ if(!rows.length)throw new Error("empty");return{rows,copy}}
+async function load(){stop();show("<p class='card'>جاري تحميل الأسئلة...</p>");
+ try{DB=(await readData(DATA_URL)).rows;await loadImgs(LIST_URL);home()}
+ catch(e){show(`<p class="card">تعذر تحميل الأسئلة. اتصل بالإنترنت وحاول مرة أخرى.</p><button class="btn" data-act="retry">إعادة المحاولة</button>`,{retry:load})}}
+async function update(){say("جاري التحديث، انتظر قليلاً من فضلك!");
+ try{const{rows,copy}=await readData(DATA_URL+"?fresh="+Date.now(),{cache:"no-store"});DB=rows;let saved=false;
+  try{await(await caches.open(CACHE_DATA)).put(DATA_URL,copy);saved=true}catch(e){}
+  await loadImgs(LIST_URL+"?fresh="+Date.now(),{cache:"no-store"});await warmImgs();
+  home();say(`تم التحديث: ${rows.length} سؤالاً`+(IMGS.size?` و${IMGS.size} صورة`:"")+"."+(saved?"":" (تعذر حفظها للعمل دون إنترنت)"))
+ }catch(e){say("فشل تحديث البيانات، تحقق من الاتصال وحاول مرة أخرى. ما زالت الأسئلة الحالية متاحة.")}}
+
+// ---- الصور -------------------------------------------------------------
+// طريقتان لإضافة صورة لسؤال أو خيار (والملفات داخل assets/q/ وأسماؤها بالإنجليزية بلا مسافات):
+// 1) داخل نص الخلية في الـCSV: [img:name.png]   (يمكن مع نص أو وحدها)
+// 2) تلقائياً من اسم الملف المسجل في images.json:  صورة السؤال = <Qv>.png ، صورة الخيار k (1-4) = <Qv>-k.png
+const EXTS=["png","jpg","jpeg","webp","gif","svg"],TOK=/\[img:([\w.\-]+)\]/g;let IMGS=new Set();
+async function loadImgs(url,options){let next=null;
+ try{const res=await fetch(url,options);if(!res.ok)throw new Error(res.status);const copy=res.clone(),list=await res.json();
+  if(!Array.isArray(list))throw new Error("bad list");next=new Set(list.filter(f=>typeof f=="string"&&/^[\w.\-]+$/.test(f)));
+  if(options)try{await(await caches.open(CACHE_DATA)).put(LIST_URL,copy)}catch(e){}
+ }catch(e){}
+ if(next)IMGS=next;return !!next}
+async function warmImgs(){try{const c=await caches.open(CACHE_DATA);
+ await Promise.all([...IMGS].map(async f=>{try{const u=IMGDIR+encodeURIComponent(f),res=await fetch(u+"?fresh="+Date.now(),{cache:"no-store"});if(res.ok)await c.put(u,res)}catch(e){}}))}catch(e){}}
+const auto=b=>{if(b)for(const e of EXTS)if(IMGS.has(b+"."+e))return[b+"."+e];return[]};
+function parts(t,extra){const f=[],text=String(t).replace(TOK,(_,x)=>{f.push(x);return" "}).trim();extra.forEach(x=>f.includes(x)||f.push(x));return{text,f}}
+const pic=(f,alt)=>`<img class="qi" src="${IMGDIR+encodeURIComponent(f)}" alt="${esc(alt)}">`;
+function rich(t,extra,alt){const{text,f}=parts(t,extra);return(text?`<span>${esc(text)}</span>`:"")+f.map(x=>pic(x,alt)).join("")}
+const qHTML=r=>rich(r[3],auto(r[9]),"صورة السؤال"),oHTML=(r,k)=>rich(r[3+k],auto(r[9]&&r[9]+"-"+k),"صورة الخيار "+"أبجد"[k-1]);
+const imgsOf=r=>[3,4,5,6,7].reduce((a,i)=>a.concat(parts(r[i],i==3?auto(r[9]):auto(r[9]&&r[9]+"-"+(i-3))).f),[]);
+app.addEventListener("error",e=>{const i=e.target;if(i.tagName=="IMG"&&i.classList.contains("qi")){const s=document.createElement("span");s.className="imgerr";s.textContent="تعذر تحميل الصورة";i.replaceWith(s)}},true);
+
+function about(){stop();
+ const counts=UNITS.map((u,i)=>`<li>الوحدة ${i+1} (${u[1]}): <b class="blue">${DB.filter(r=>r[0]==i+1).length}</b></li>`).join("");
+ show(`<div class="nav">${icon("home","الرئيسية","home")}</div><h2>تعليمات ومعلومات حول المحترف في الثقافة العلمية</h2>
+ <div class="card">يحتوي التطبيق على <b>${DB.length}</b> فقرة موزعة على جميع الوحدات:<ul>${counts}</ul></div>
+ <div class="card"><ul><li>يمكن اختيار 10 أو 20 أو 40 فقرة، وإذا كان العدد المتوفر أقل يأخذ التطبيق العدد الفعلي.</li><li>الأسئلة مرتبة عشوائياً في كل اختبار وبدون تكرار.</li><li>مدة الإجابة عن كل سؤال دقيقة ونصف.</li><li>تظهر الإجابة الصحيحة بعد الإجابة مباشرة.</li><li>تظهر النتيجة في نهاية الاختبار ويمكن مراجعة الأسئلة.</li><li>قد يحتوي السؤال أو بعض خياراته على صورة، وتظهر مع الفقرة تلقائياً.</li></ul></div>
+ <div class="card"><h2>مسؤول التطبيق</h2>م.أسامة أبو صالح<br>واتساب: <a dir="ltr" href="https://wa.me/972569008153">+972569008153</a><br><a href="mailto:osama@nhebron.edu.ps">osama@nhebron.edu.ps</a></div>`,{home:tap(home)})}
+
+const sel={size:0,mode:"",pick:null,open:0};
+function setup(keep){stop();if(!keep)Object.assign(sel,{size:0,mode:"",pick:null,open:0});draw()}
+function choose(){const p=sel.pick;if(!p)return null;const[t,v]=p.split("-");
+ if(t=="L"){const[u,l]=v.split(".").map(Number);return{rows:DB.filter(r=>r[0]==u&&r[1]==l),name:`الوحدة ${u}: ${UNITS[u-1][1]}، الفصل ${l}: ${UNITS[u-1][2][l-1]}`}}
+ if(t=="C")return{rows:DB.filter(r=>r[0]==+v),name:`الوحدة ${v}: ${UNITS[v-1][1]}`};
+ // الفصل الدراسي الأول: الوحدتان 1-2، الثاني: الوحدتان 3-4 (كما في التطبيق الأصلي)
+ const f={1:[1,2,"الفصل الدراسي الأول"],2:[3,4,"الفصل الدراسي الثاني"],12:[1,4,"الفصلان الدراسيان"]}[v];return{rows:DB.filter(r=>r[0]>=f[0]&&r[0]<=f[1]),name:f[2]}}
+function draw(){const y=window.scrollY;
+ const opt=(a,label,on,off)=>`<button class="opt ${on?"sel":""} ${off?"off":""}" data-act="${a}" aria-pressed="${!!on}">${label}</button>`;
+ let list="";
+ if(sel.size&&sel.mode=="L")list=UNITS.map((u,i)=>`<details data-u="${i+1}" ${sel.open==i+1?"open":""}><summary>الوحدة ${u[0]} - ${u[1]}</summary>${u[2].map((t,j)=>opt(`pick:L-${i+1}.${j+1}`,`الفصل ${j+1} - ${t}`,sel.pick==`L-${i+1}.${j+1}`)).join("")}</details>`).join("");
+ if(sel.size&&sel.mode=="C")list=UNITS.map((u,i)=>opt(`pick:C-${i+1}`,`الوحدة ${u[0]} - ${u[1]}`,sel.pick==`C-${i+1}`)).join("");
+ if(sel.size&&sel.mode=="F")list=[[1,"الفصل الدراسي الأول"],[2,"الفصل الدراسي الثاني"],[12,"الفصلان الدراسيان"]].map(f=>opt(`pick:F-${f[0]}`,f[1],sel.pick==`F-${f[0]}`)).join("");
+ const c=choose(),total=c?Math.min(sel.size,c.rows.length):0;
+ show(`<div class="nav">${icon("home","الرئيسية","home")}</div><h1>الثقافة العلمية</h1><p><b>للصف الثاني عشر – الفرعان الأدبي والشرعي</b></p>
+ <div class="row" style="align-items:flex-start;margin-top:8px"><div><h2>موضوع الاختبار</h2>${[...(SHOW_LESSON_MODE?[["L","حسب الدرس"]]:[]),["C","حسب الوحدة"],["F","حسب الفصل الدراسي"]].map(m=>opt("mode:"+m[0],m[1],sel.mode==m[0])).join("")}</div>
+ <div><h2>فقرات الاختبار</h2>${[10,20,40].map(s=>opt("size:"+s,s+(s==10?" فقرات":" فقرة"),sel.size==s,!sel.mode)).join("")}</div></div>
+ ${c?"":list}${c?`<div class="card" id="info">${total?`<h2>تعليمات الاختبار</h2>يتكون الاختبار من <b>${total}</b> ${total<=10?"فقرات":"فقرة"} في الثقافة العلمية، ${esc(c.name)}، وعلى المشترك الإجابة عنها جميعها.<button class="btn" data-act="start">ابدأ الاختبار</button>`:"لا تتوفر أسئلة في هذا الموضوع!"}<button class="btn alt" data-act="back">تغيير الموضوع</button></div>`:(!sel.mode?"<p class='card'>اختر موضوع الاختبار أولاً</p>":!sel.size?"<p class='card'>اختر عدد الفقرات</p>":"")}`,
+ {home:tap(home),mode:tap(m=>{Object.assign(sel,{mode:m,size:0,pick:null,open:0});draw()}),
+  size:tap(s=>{if(!sel.mode)return say("اختر موضوع الاختبار أولاً");sel.size=+s;sel.pick=null;draw()}),
+  pick:tap(p=>{sel.pick=p;if(p[0]=="L")sel.open=+p.slice(2).split(".")[0];draw()}),
+  back:tap(()=>{sel.pick=null;draw()}),
+  start:tap(()=>{const rows=shuffle(choose().rows).slice(0,total);start(rows,choose().name)})});
+ window.scrollTo(0,y)}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+// choice: 1-4 = إجابة المشترك، "pass" = تجاوز، "time" = انتهى الوقت
+function start(rows,name){rows.forEach(r=>imgsOf(r).forEach(f=>{new Image().src=IMGDIR+encodeURIComponent(f)}));exam={rows,name,i:0,choices:[],shown:false,t:90,end:0};question()}
+function question(){stop();exam.shown=false;exam.t=90;exam.end=Date.now()+90000;quiz();ticker=setInterval(tick,250)}
+function tick(){if(!exam||exam.choices[exam.i]!==undefined)return;exam.t=Math.max(0,Math.ceil((exam.end-Date.now())/1000));
+ const el=$("#time");if(el)el.textContent=clock(exam.t);
+ if(!exam.t){clearInterval(ticker);$("#modal").hidden=true;exam.choices[exam.i]="time";exam.shown=true;play("fail");quiz();say("انتهى وقت إجابة السؤال!")}}
+const clock=t=>`${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`;
+function tally(){const s={ok:0,bad:0,pass:0,time:0};exam.choices.forEach((c,i)=>{if(c=="pass")s.pass++;else if(c=="time")s.time++;else if(String(c)==exam.rows[i][2])s.ok++;else s.bad++});return s}
+function answers(r,choice,showRight,enabled){return [1,2,3,4].map(k=>{let state="",mark="أبجد"[k-1];
+ if(showRight&&String(k)==r[2]){state="ok";mark=svg("t")}
+ if(choice===k){if(String(k)==r[2]){state="ok";mark=svg("t")}else{state="bad";mark=svg("f")}}
+ return `<button class="ans ${state}" data-act="ans:${k}" ${enabled?"":"disabled"}><span class="key">${mark}</span><span class="txt">${oHTML(r,k)}</span></button>`}).join("")}
+function quiz(){const e=exam,r=e.rows[e.i],c=e.choices[e.i],done=c!==undefined,s=tally(),last=e.i==e.rows.length-1;
+ const answered=typeof c=="number";
+ show(`<div class="nav">${icon("exit","خروج","quit")}${icon(mute?"mute":"speaker",mute?"كتم":"تشغيل","mute")}</div>
+ <p class="blue" style="font-size:13px;margin-bottom:6px"><b>${esc(e.name)}</b></p>
+ <div class="stats"><span>رقم السؤال: <b>${e.i+1}</b></span><span>عدد الأسئلة: <b>${e.rows.length}</b></span><span>الإجابات الخاطئة: <b>${s.bad}</b></span><span>الإجابات الصحيحة: <b>${s.ok}</b></span><span>المتجاوز عنها: <b>${s.pass}</b></span><span>المتجاوزة للوقت: <b>${s.time}</b></span></div>
+ <div class="qbox"><div class="qhead"><span class="timer">${svg("timer")}<span id="time">${clock(e.t)}</span></span><span>${r[8].trim()?"<span class='red'>سنة الورود:</span> <bdi>"+esc(r[8])+"</bdi>":""}</span></div>
+ <div class="q">${qHTML(r)}</div>
+ <div class="actions">${!done?`<button class="btn alt" data-act="skip">تجاوز السؤال</button>`:e.shown?`<button class="btn" data-act="next">${last?"عرض النتيجة":"السؤال التالي"}</button>`:""}</div></div>
+ ${answers(r,answered?c:null,e.shown&&answered,!done)}`,
+ {quit:tap(()=>ask("هل تريد الخروج من الاختبار؟",home)),
+  mute:()=>{mute=!mute;store.set("mute",mute);play("click");quiz()},
+  skip:tap(()=>ask("هل تريد تجاوز هذه الفقرة؟",()=>{if(exam!==e||e.choices[e.i]!==undefined)return;clearInterval(ticker);e.choices[e.i]="pass";play("fail");if(last){e.shown=true;quiz()}else{e.i++;question()}})),
+  ans:k=>{if(e.choices[e.i]!==undefined)return;k=+k;clearInterval(ticker);e.choices[e.i]=k;play(String(k)==r[2]?"pass":"fail");quiz();reveal=setTimeout(()=>{e.shown=true;quiz()},2000)},
+  next:tap(()=>{if(last)result(true);else{e.i++;question()}})})}
+
+function result(sound){stop();const e=exam,s=tally(),avg=s.ok/e.rows.length*100,win=avg>=50;if(sound)play(win?"pass":"fail");
+ show(`<h1 class="red">${win?"ألف مبارك... نجحت في الاختبار":"للأسف... لم تنجح في الاختبار"}</h1><img src="${IMG[win?"pass":"fail"]}" alt="" width="100">
+ <div class="card">عدد الأسئلة: ${e.rows.length}<br>الإجابات الصحيحة: ${s.ok}<br>الإجابات الخاطئة: ${s.bad}<br>المتجاوزة للوقت: ${s.time}<br>المتجاوز عنها: ${s.pass}</div>
+ <h2>نسبة النجاح: <span class="blue">${avg.toFixed(1)}%</span></h2>
+ <div class="nav" style="flex-wrap:wrap;gap:14px">${icon("review","مراجعة الاختبار","review")}${icon("new","اختبار جديد","fresh")}${icon("home","الرئيسية","home")}</div>`,
+ {review:tap(()=>review(0)),fresh:tap(()=>ask("هل تريد إنشاء اختبار جديد؟",()=>setup())),home:tap(home)})}
+
+function review(i){const e=exam,r=e.rows[i],c=e.choices[i];
+ const hint=c=="pass"?["المشترك تجاوز عن هذه الفقرة!","passlogo"]:c=="time"?["المشترك تجاوز الوقت المحدد في الإجابة عن هذه الفقرة!","timeless"]:String(c)==r[2]?["إجابة المشترك صحيحة","pass"]:["إجابة المشترك خاطئة!","fail"];
+ show(`<div class="nav">${icon("return","النتيجة","res")}${icon("new","جديد","fresh")}${icon("home","الرئيسية","home")}</div>
+ <h2>مراجعة الاختبار – السؤال <span class="blue">${i+1}</span> من ${e.rows.length}</h2>
+ <div class="qbox"><div class="q">${qHTML(r)}</div><div class="row">${icon("prev","السابق","go:"+(i-1),i?"":"disabled")}${icon("next","التالي","go:"+(i+1),i<e.rows.length-1?"":"disabled")}</div></div>
+ <p class="card blue"><img src="${IMG[hint[1]]}" alt="" width="44" style="vertical-align:middle"> <b>${hint[0]}</b></p>
+ ${answers(r,typeof c=="number"?c:null,true,false)}`,
+ {res:tap(()=>result(false)),fresh:tap(()=>ask("هل تريد إنشاء اختبار جديد؟",()=>setup())),home:tap(home),go:tap(x=>review(+x))})}
+let offline="",prompter=null;
+function setOffline(t){offline=t;const el=$("#offline");if(el)el.textContent=t}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();prompter=e});
+function install(){if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)return say("التطبيق مثبت وتستخدمه الآن.");
+ if(prompter){prompter.prompt();prompter=null;return}
+ say(/iphone|ipad|ipod/i.test(navigator.userAgent)?"على آيفون: افتح الرابط في Safari، ثم اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».":"من قائمة المتصفح اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».")}
+if("serviceWorker" in navigator&&window.isSecureContext){setOffline("جاري التجهيز للعمل دون إنترنت...");
+ navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>setOffline("✔ جاهز للعمل دون إنترنت")).catch(()=>setOffline("تعذر التجهيز للعمل دون إنترنت"))}
+app.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.u){if(d.open){sel.open=+d.dataset.u;app.querySelectorAll("details").forEach(o=>{if(o!==d)o.open=false})}}},true);
+load();
+</script>
+</body>
+</html>
